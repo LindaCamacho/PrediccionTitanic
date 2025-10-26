@@ -1,19 +1,17 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Predicción Titanic</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <main>
     <h1>Predicción de Supervivencia - Titanic 🚢</h1>
     <p class="sub">Completa los datos del pasajero para predecir si sobreviviría</p>
 
-    <form class="form-cozy" action="{% url 'index' %}" method="post">
-        {% csrf_token %}
+    <form class="form-cozy" action="/predict" method="post">
         <div class="field">
             <label class="label-title">Clase (Pclass)</label>
             <select name="Pclass" required>
